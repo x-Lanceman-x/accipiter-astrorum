@@ -2,8 +2,6 @@
 
 A fan-made computer version of the *Star Frontiers: Knight Hawks* board game, played in the browser. Play against the computer in the four rulebook scenarios, a random fleet battle, or a scenario you build yourself, with the Basic or Advanced rules.
 
-This is a private project for a few friends. The rulebook is not included, so bring your own copy.
-
 ## Play
 
 You need [Node.js](https://nodejs.org) 22 or later. From this folder:
