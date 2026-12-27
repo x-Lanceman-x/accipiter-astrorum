@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "npx --yes http-server . -p 8080 -c-1",
+    "release": "node game/tools/release.js",
     "test": "node --test \"*/test/*.test.js\""
   }
 }

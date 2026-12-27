@@ -4,6 +4,10 @@ A fan-made computer version of the *Star Frontiers: Knight Hawks* board game, pl
 
 ## Play
 
+Download `Accipiter-Astrorum.html` from the [latest release](https://github.com/x-Lanceman-x/accipiter-astrorum/releases/latest) and double-click it. That one file is the whole game: there is nothing to install, and it works without an internet connection. Battles and scenarios are saved in the browser you play in.
+
+## Play from the source
+
 You need [Node.js](https://nodejs.org) 22 or later. Then double-click the launcher for your computer. It starts the game and opens it in your browser:
 
 - **Windows:** `play.bat`
@@ -19,6 +23,10 @@ Battles between two people are switched off for now (`ONLINE_PLAY` in `game/js/l
 ## Test
 
     npm test
+
+## Release
+
+`npm run release` packs the game into `dist/Accipiter-Astrorum.html`. Attach that file to a new GitHub release.
 
 ## What is where
 

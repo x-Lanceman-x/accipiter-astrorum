@@ -2,7 +2,7 @@
 
 Browser game on top of `../engine/`. Plain JavaScript modules, no build step.
 
-- Run: serve the folder above this one (`npx http-server`) and open `/game/`. Opening the file directly does not work, because browsers refuse modules from `file://`.
+- Run: serve the folder above this one (`npx http-server`) and open `/game/`. Opening `index.html` directly does not work, because browsers refuse modules from `file://`; the one-file release does.
 - Test: `node --test` in this folder.
 - Publish: put `index.html`, `style.css`, `js/`, `../engine/*.js` (as `engine/`) `../advanced/*.js` (as `advanced/`) and `../fortress-kdikit/*.js` (as `fortress-kdikit/`) side by side, and change `../../` to `../` in `js/rules.js`, `js/advanced.js` and `js/fortress.js`.
 
@@ -22,6 +22,7 @@ Browser game on top of `../engine/`. Plain JavaScript modules, no build step.
 | `js/scenario.js` | The Surprise Attack scenario in the engine's format |
 | `js/custom.js` | Custom scenarios as plain data: class limits, starting points, checks, goals, and turning the data into an engine scenario |
 | `js/random.js` | Draws random fleet battles as custom scenarios: what each class is worth, fleets, planets and starting lines |
+| `tools/release.js` | Packs the game into one HTML file for a GitHub release (`npm run release` in the folder above) |
 | `tools/` | `play.js` plays random battles computer against computer, `fit.js` works out ship strengths from them, `check.js` reports how even they were |
 | `js/builder.js` | The screen that edits that data. Scenarios are kept in the browser's `localStorage` (`kh-sa-custom`) and can be copied out as a code |
 | `js/main.js` | Panels and controls; turns taps into the same actions |
