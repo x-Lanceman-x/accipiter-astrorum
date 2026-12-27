@@ -1,4 +1,4 @@
-# Knight Hawks rules engine (Basic game)
+# Accipiter Astrorum rules engine (Basic game)
 
 Plain JavaScript (ES modules). No dependencies, no build step, no display code. Runs in browsers and Node 20+.
 Owned by the thread "Build the Basic movement and combat rules". Import from `index.js`; please do not edit files here, ask that thread for a change.

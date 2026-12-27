@@ -1,4 +1,4 @@
-# Knight Hawks
+# Accipiter Astrorum
 
 A fan-made computer version of the *Star Frontiers: Knight Hawks* board game, played in the browser. Play against the computer in the four rulebook scenarios, a random fleet battle, or a scenario you build yourself, with the Basic or Advanced rules.
 

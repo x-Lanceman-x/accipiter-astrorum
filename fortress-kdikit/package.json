@@ -1,1 +1,1 @@
-{ "name": "knight-hawks-fortress-kdikit", "version": "0.1.0", "private": true, "type": "module", "main": "scenario.js", "scripts": { "test": "node --test" } }
+{ "name": "accipiter-astrorum-fortress-kdikit", "version": "0.1.0", "private": true, "type": "module", "main": "scenario.js", "scripts": { "test": "node --test" } }

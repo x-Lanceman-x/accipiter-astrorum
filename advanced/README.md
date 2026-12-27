@@ -1,4 +1,4 @@
-# Knight Hawks Advanced rules
+# Accipiter Astrorum Advanced rules
 
 An extra rule set for the engine in `../engine/` (printed pp. 10-15). No dependencies. Basic games are unaffected.
 Owned by the thread "Add Advanced damage, repairs and weapons".

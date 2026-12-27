@@ -1,8 +1,8 @@
-# The playable game: four battles from the book, and custom scenarios
+# Accipiter Astrorum: the playable game
 
 Browser game on top of `../engine/`. Plain JavaScript modules, no build step.
 
-- Run: serve the `knight-hawks` folder (`npx http-server`) and open `/game/`. Opening the file directly does not work, because browsers refuse modules from `file://`.
+- Run: serve the folder above this one (`npx http-server`) and open `/game/`. Opening the file directly does not work, because browsers refuse modules from `file://`.
 - Test: `node --test` in this folder.
 - Publish: put `index.html`, `style.css`, `js/`, `../engine/*.js` (as `engine/`) `../advanced/*.js` (as `advanced/`) and `../fortress-kdikit/*.js` (as `fortress-kdikit/`) side by side, and change `../../` to `../` in `js/rules.js`, `js/advanced.js` and `js/fortress.js`.
 

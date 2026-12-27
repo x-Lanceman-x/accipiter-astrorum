@@ -62,7 +62,7 @@ function draw(change = {}) {
 function cover() {
   G?.session?.stop(); lobby.leave(); G = null; builder.close(); ask = null; view.set(null); view.marks = {}; view.selected = null; $('dice').hidden = true;
   const saved = store.get('save'), now = battle(), own = now.custom, bad = own ? problems(own) : [], mine = builder.list().filter(c => !c.drawn), person = setup.vs === 'person';
-  $('cover').innerHTML = `<div class="art" id="art"></div><div class="in"><div id="olist"></div><h1>${esc(now.title)}</h1>
+  $('cover').innerHTML = `<div class="art" id="art"></div><div class="in"><p class="name">Accipiter Astrorum</p><div id="olist"></div><h1>${esc(now.title)}</h1>
   <div class="row">${Object.entries(BATTLES).map(([k, b]) => btn('battle', b.title, { arg: k, cls: b === now ? 'on' : '', on: b === now })).join('')}${mine.map(c => btn('battle', esc(c.name), { arg: `${CUSTOM}:${c.id}`, cls: c === own ? 'on' : '', on: c === own })).join('')}${btn('draw', 'Random battle', { cls: own?.drawn ? 'on' : '', on: !!own?.drawn })}${btn('bopen', '+ New scenario')}</div>
   <p>${esc(now.text)}</p>
   ${own?.drawn ? drawnPanel(own) : own ? `<div class="row">${btn('bedit', 'Edit', { arg: own.id })}${btn('cdup', 'Duplicate', { arg: own.id })}${btn('cdel', cover.sure === own.id ? 'Tap again to delete' : 'Delete', { arg: own.id })}</div>` : ''}
