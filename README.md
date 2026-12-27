@@ -4,11 +4,15 @@ A fan-made computer version of the *Star Frontiers: Knight Hawks* board game, pl
 
 ## Play
 
-You need [Node.js](https://nodejs.org) 22 or later. From this folder:
+You need [Node.js](https://nodejs.org) 22 or later. Then double-click the launcher for your computer. It starts the game and opens it in your browser:
 
-    npm start
+- **Windows:** `play.bat`
+- **Mac:** `play.command`. If macOS blocks it the first time, allow it under System Settings > Privacy & Security.
+- **Linux:** `play.sh` (choose "Run in Terminal" if asked)
 
-Then open http://localhost:8080/game/. There is nothing to build. Opening `index.html` directly does not work, because browsers refuse modules from `file://`.
+Keep the window it opens while you play, and close it to stop the game. The first start needs an internet connection.
+
+To start it by hand instead, run `npm start` in this folder and open http://localhost:8080/game/. There is nothing to build. Opening `index.html` directly does not work, because browsers refuse modules from `file://`.
 
 Battles between two people need the published page's shared store, so they do not work from a local copy.
 
