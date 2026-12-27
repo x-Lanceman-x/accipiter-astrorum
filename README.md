@@ -2,6 +2,8 @@
 
 A fan-made computer version of the *Star Frontiers: Knight Hawks* board game, played in the browser. Play against the computer in the four rulebook scenarios, a random fleet battle, or a scenario you build yourself, with the Basic or Advanced rules.
 
+Source code is public domain. Star Frontiers is property of Wizards of the Coast, with whom this project has no association.
+
 ## Play
 
 Download `Accipiter-Astrorum.html` from the [latest release](https://github.com/x-Lanceman-x/accipiter-astrorum/releases/latest) and double-click it. That one file is the whole game: there is nothing to install, and it works without an internet connection. Battles and scenarios are saved in the browser you play in.
