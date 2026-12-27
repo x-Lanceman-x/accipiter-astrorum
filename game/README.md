@@ -65,6 +65,8 @@ Levels are in `LEVELS` in `ai.js`, and the weights the computer plays by in `TUN
 
 ## Battles between two people
 
+**Hidden for now**, while hosting is decided. `ONLINE_PLAY` in `js/lobby.js` turns it back on; nothing below was removed. Turning it on also needs "or for two people online" back in the description in `index.html`.
+
 - Both open the published page. Its shared store (`claude.use('db')`) holds each battle, so there is no server of our own. The page must declare `db` and `user` (scope `profile`). Without the store the game still runs against the computer.
 - Only the page's owner and people who may write its data can play. For someone outside the owner's organization, that means an email invitation as Editor.
 - Each screen runs the rules itself from the same seed and orders. Every order carries a mark of the state it was given in, so a difference is noticed at once. A change to the rules or to a scenario therefore ends battles that are under way: `replay` refuses them.

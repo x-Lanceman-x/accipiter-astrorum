@@ -14,7 +14,7 @@ import { legalMoves, moveRisk, forcedSteps } from './advanced.js';
 import { marginOf } from './advanced-battles.js';
 import { makeDeploy } from './deploy.js';
 import * as au from './advanced-ui.js';
-import { makeLobby } from './lobby.js';
+import { makeLobby, ONLINE_PLAY } from './lobby.js';
 
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
 const view = new MapView($('map')); globalThis.__view = view;
@@ -61,13 +61,13 @@ function draw(change = {}) {
 }
 function cover() {
   G?.session?.stop(); lobby.leave(); G = null; builder.close(); ask = null; view.set(null); view.marks = {}; view.selected = null; $('dice').hidden = true;
-  const saved = store.get('save'), now = battle(), own = now.custom, bad = own ? problems(own) : [], mine = builder.list().filter(c => !c.drawn), person = setup.vs === 'person';
+  const saved = store.get('save'), now = battle(), own = now.custom, bad = own ? problems(own) : [], mine = builder.list().filter(c => !c.drawn), person = ONLINE_PLAY && setup.vs === 'person';
   $('cover').innerHTML = `<div class="art" id="art"></div><div class="in"><p class="name">Accipiter Astrorum</p><div id="olist"></div><h1>${esc(now.title)}</h1>
   <div class="row">${Object.entries(BATTLES).map(([k, b]) => btn('battle', b.title, { arg: k, cls: b === now ? 'on' : '', on: b === now })).join('')}${mine.map(c => btn('battle', esc(c.name), { arg: `${CUSTOM}:${c.id}`, cls: c === own ? 'on' : '', on: c === own })).join('')}${btn('draw', 'Random battle', { cls: own?.drawn ? 'on' : '', on: !!own?.drawn })}${btn('bopen', '+ New scenario')}</div>
   <p>${esc(now.text)}</p>
   ${own?.drawn ? drawnPanel(own) : own ? `<div class="row">${btn('bedit', 'Edit', { arg: own.id })}${btn('cdup', 'Duplicate', { arg: own.id })}${btn('cdel', cover.sure === own.id ? 'Tap again to delete' : 'Delete', { arg: own.id })}</div>` : ''}
   <fieldset><legend>You command</legend><div class="row">${btn('side', battle().sides.B, { arg: 'B', cls: setup.side === 'B' ? 'on' : '', on: setup.side === 'B' })}${btn('side', battle().sides.A, { arg: 'A', cls: setup.side === 'A' ? 'on' : '', on: setup.side === 'A' })}</div></fieldset>
-  <fieldset><legend>Opponent</legend><div class="row">${Object.entries(LEVEL).map(([k, v]) => btn('level', v[0], { arg: k, cls: !person && setup.level === k ? 'on' : '', on: !person && setup.level === k })).join('')}${btn('person', 'Another person', { cls: person ? 'on' : '', on: person })}</div><small>${person ? 'Online, each on your own screen.' : `The computer. ${LEVEL[setup.level][1]}`}</small></fieldset>
+  <fieldset><legend>Opponent</legend><div class="row">${Object.entries(LEVEL).map(([k, v]) => btn('level', v[0], { arg: k, cls: !person && setup.level === k ? 'on' : '', on: !person && setup.level === k })).join('')}${ONLINE_PLAY ? btn('person', 'Another person', { cls: person ? 'on' : '', on: person }) : ''}</div><small>${person ? 'Online, each on your own screen.' : `The computer. ${LEVEL[setup.level][1]}`}</small></fieldset>
   ${person ? lobby.opener(now, bad.length) : `<div class="row">${own ? btn('begin', 'Start the battle', { cls: 'go', off: bad.length }) : `${now.quick ? btn('quick', 'Quick start', { cls: 'go' }) : ''}${btn('place', now.place[setup.side], { cls: now.quick ? '' : 'go' })}`}</div>`}${bad.length ? `<p class="bad">${esc(bad[0])}</p>` : ''}
   ${saved ? `<div class="row">${btn('resume', `Resume ${esc(saved.battle === CUSTOM ? saved.params.name : (BATTLES[saved.battle] || BATTLES[FIRST]).title)}, turn ${saved.state.turn}`)}</div>` : ''}<div id="odone"></div><small>A fan-made game with original art.</small></div>`; lobby.list();
   const art = $('art'), W = innerWidth, H = innerHeight, narrow = W < 820;
@@ -491,4 +491,4 @@ function finish(st) {
   $('panel').scrollTop = 0; say(`${head}. ${st.winReason}`, 't');
 }
 globalThis.__game = () => ({ G, ask, ACT });
-insets(); cover(); lobby.start();
+insets(); cover(); if (ONLINE_PLAY) lobby.start();

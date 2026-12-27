@@ -5,6 +5,9 @@ import { BATTLES, FIRST, FORTRESS } from './battles.js';
 import { CUSTOM } from './custom.js';
 import { whoActs } from './rules.js';
 
+/** Is play between two people offered? Off for now (Jacob, 2026-12-27), while hosting is decided. Set it to true to bring it all back. */
+export const ONLINE_PLAY = false;
+
 const HERE = 'kh-sa-online', ME = 'kh-sa-me';
 const keep = { get: (s, k) => { try { return s().getItem(k); } catch { return null; } }, set: (s, k, v) => { try { if (v == null) s().removeItem(k); else s().setItem(k, v); } catch { /* private mode */ } } };
 const tab = () => sessionStorage, browser = () => localStorage;

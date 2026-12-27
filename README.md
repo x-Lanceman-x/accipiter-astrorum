@@ -14,7 +14,7 @@ Keep the window it opens while you play, and close it to stop the game. The firs
 
 To start it by hand instead, run `npm start` in this folder and open http://localhost:8080/game/. There is nothing to build. Opening `index.html` directly does not work, because browsers refuse modules from `file://`.
 
-Battles between two people need the published page's shared store, so they do not work from a local copy.
+Battles between two people are switched off for now (`ONLINE_PLAY` in `game/js/lobby.js`).
 
 ## Test
 
@@ -24,7 +24,7 @@ Battles between two people need the published page's shared store, so they do no
 
 | Folder | Holds |
 |---|---|
-| [`game/`](game/README.md) | The screen, the computer player, custom and random battles, online play |
+| [`game/`](game/README.md) | The screen, the computer player, custom and random battles, online play (switched off for now) |
 | [`engine/`](engine/README.md) | Basic rules: movement and combat |
 | [`advanced/`](advanced/README.md) | Advanced rules: damage, repairs, weapons |
 | [`fortress-kdikit/`](fortress-kdikit/README.md) | The Fortress Kdikit scenario and carrier rules |
