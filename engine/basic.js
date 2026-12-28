@@ -319,6 +319,7 @@ function checkOrbit(state, action, rules) {
   if (problem) return problem;
   const ship = state.ships[action.ship];
   if (action.facing !== undefined && ![0, 1, 2, 3, 4, 5].includes(action.facing)) return 'Facing must be 0 to 5.';
+  if (action.facing !== undefined && action.facing !== ship.facing && !mv.canRotate(state, rules, ship)) return `${ship.name} has no MR left and cannot change its facing.`;
   if (action.dir !== undefined && !['cw', 'ccw'].includes(action.dir)) return "Orbit direction must be 'cw' or 'ccw'.";
   if (mv.mustFlyEvasively(state, rules, ship)) return `${ship.name} is evading and must keep moving.`;
   if (ship.orbit) {
@@ -378,7 +379,7 @@ function carry(ctx, host, fromHex, steady) {
 
 function isTrapped(state, rules, ship) {
   return rules.classes[ship.cls].station !== true
-    && !mv.expand(state, rules, ship, mv.startNodes(ship), false).length
+    && !mv.expand(state, rules, ship, mv.startNodes(state, rules, ship), false).length
     && !mv.orbitablePlanets(state, ship).length;
 }
 

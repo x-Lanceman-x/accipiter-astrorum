@@ -285,9 +285,9 @@ export function reachable(state, shipId) {
   const rules = getRules(state);
   const ship = state.ships[shipId];
   const evasive = mv.mustFlyEvasively(state, rules, ship);
-  const nodes = mv.startNodes(ship);
+  const nodes = mv.startNodes(state, rules, ship);
   const ends = mv.expand(state, rules, ship, nodes, evasive);
-  if (!evasive && !mv.mayRotateFreely(ship) && mv.speedRange(state, rules, ship).min === 0) {
+  if (!evasive && mv.canRotate(state, rules, ship) && !mv.mayRotateFreely(state, rules, ship) && mv.speedRange(state, rules, ship).min === 0) {
     // A ship that stops may rotate to any hexside.
     for (let i = 1; i < 6; i++) ends.push(mv.walk(state, rules, ship, { facing: (ship.facing + i) % 6 }));
   }

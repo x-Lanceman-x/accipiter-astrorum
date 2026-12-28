@@ -7,8 +7,12 @@ export const isActive = (ship) => !!ship && ship.status === 'active';
 /** Hex a ship's move starts from. A docked ship leaves from where its host began the turn. */
 export const originOf = (ship) => ship.departHex ?? ship.hex;
 
+/** A ship that has lost all its MR cannot change its facing, even when stopped (p. 13). */
+export const canRotate = (state, rules, ship) => rules.stat(state, ship, 'mr') > 0;
+
 // A ship launched from a moving carrier starts on the carrier's course instead.
-export const mayRotateFreely = (ship) => !!(ship.orbit || (ship.docked && ship.startSpeed === 0));
+export const mayRotateFreely = (state, rules, ship) =>
+  canRotate(state, rules, ship) && !!(ship.orbit || (ship.docked && ship.startSpeed === 0));
 
 export function speedRange(state, rules, ship) {
   const adf = rules.stat(state, ship, 'adf');
@@ -43,7 +47,8 @@ export function walk(state, rules, ship, { steps = '', facing } = {}, evasive = 
   if (typeof steps !== 'string' || /[^FLR]/.test(steps)) return 'Steps may contain only F, L and R.';
   if (facing !== undefined) {
     if (!Number.isInteger(facing) || facing < 0 || facing > 5) return 'Facing must be 0 to 5.';
-    if (facing !== ship.facing && steps.includes('F') && !mayRotateFreely(ship)) {
+    if (facing !== ship.facing && !canRotate(state, rules, ship)) return `${ship.name} has no MR left and cannot change its facing.`;
+    if (facing !== ship.facing && steps.includes('F') && !mayRotateFreely(state, rules, ship)) {
       return `${ship.name} can turn on the spot only while stopped, orbiting or docked.`;
     }
   }
@@ -116,14 +121,14 @@ export function expand(state, rules, ship, nodes, evasive) {
   return [...ends.values()];
 }
 
-export function startNodes(ship) {
-  if (!mayRotateFreely(ship)) return [startNode(ship)];
+export function startNodes(state, rules, ship) {
+  if (!mayRotateFreely(state, rules, ship)) return [startNode(ship)];
   return [0, 1, 2, 3, 4, 5].map((i) => startNode(ship, turnBy(ship.facing, i)));
 }
 
 /** Evasion binds the next move, unless the ship has no legal way to carry it out on the map. */
 export function mustFlyEvasively(state, rules, ship) {
-  return !!ship.mustEvade && expand(state, rules, ship, startNodes(ship), true).some((n) => !n.left);
+  return !!ship.mustEvade && expand(state, rules, ship, startNodes(state, rules, ship), true).some((n) => !n.left);
 }
 
 /** Planets this ship could orbit from where it starts its move. */

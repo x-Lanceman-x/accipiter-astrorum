@@ -46,7 +46,7 @@ Set in `OPTIONS` in `tables.js`, or with `registerRules(createAdvancedRules({ id
 
 1. Gravity turns a ship once per pass, in the hex where the planet falls behind its beam. That is what the p. 10 diagram shows; the text gives no hex.
 2. A ship caught heading straight at a planet is destroyed on entering the well, not on its next move.
-3. A hit on a system already destroyed goes to the next on the list, and to the hull only if none is left (`wreckedSystem: 'hull'` for the stricter reading).
+3. A hit on a weapon or defense that is already wrecked is a hull hit (p. 14; Jacob, 2026-12-28). With several of the same weapon, the next working one is wrecked first. `wreckedSystem: 'skip'` moves on down the list instead.
 4. One hull repair attempt per ship per repair turn (`hullRepairsPerTurn`). Drive and steering may have several, as the book says.
 5. A second navigation hit, or a disastrous fire on a ship already burning, is a hull hit.
 6. A masking cloud counts towards the limit of one screen. It stays up if its launcher is destroyed.

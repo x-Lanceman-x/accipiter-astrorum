@@ -9,8 +9,8 @@ export const OPTIONS = {
   fireTiming: 'opponent',
   // Laser cannon hits through a masking screen do half damage on p. 12; the back cover has no asterisk.
   laserCannonHalvedByMask: true,
-  // GUESS. A listed system that is already wrecked: 'skip' tries the next on the list, 'hull' stops there.
-  wreckedSystem: 'skip',
+  // A listed system that is already wrecked: 'hull' makes it a hull hit (p. 14), 'skip' tries the next on the list.
+  wreckedSystem: 'hull',
   // GUESS. How many separate hull repairs a ship may try in one repair turn (1, or Infinity).
   hullRepairsPerTurn: 1,
   // GUESS. How far beyond the printed map a ship may fly before it has left the battle for good. The book
