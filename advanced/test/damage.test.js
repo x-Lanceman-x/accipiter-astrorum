@@ -78,14 +78,23 @@ test('a ship with none of the listed systems takes a hull hit', () => {
   assert.deepEqual([hit(s, [61, 2, 3]).effect, s.hull], ['hull', 70]);
 });
 
-test('guess: a wrecked system passes the hit down the list, or stops it if the option says so', () => {
+test('p. 14: a hit on a wrecked system is a hull hit, or goes down the list if the option says so', () => {
   const s = ship('d', 'destroyer');
   hit(s, [61]);
-  assert.equal(hit(s, [61]).system, 'LB1');
+  assert.deepEqual([hit(s, [61, 1, 1]).effect, s.hull], ['hull', 48]);
+  assert.ok(!s.mounts.find((m) => m.id === 'LB1').disabled);
   const t = ship('d', 'destroyer');
-  const options = { ...OPTIONS, wreckedSystem: 'hull' };
+  const options = { ...OPTIONS, wreckedSystem: 'skip' };
   hit(t, [61], 'laserCannon', { options });
-  assert.equal(hit(t, [61, 1, 1], 'laserCannon', { options }).effect, 'hull');
+  assert.equal(hit(t, [61], 'laserCannon', { options }).system, 'LB1');
+});
+
+test('p. 14: the same goes for defenses, and a second weapon of one type is wrecked before the hull is hit', () => {
+  const s = ship('d', 'destroyer');
+  assert.equal(hit(s, [75]).system, 'maskingScreen');
+  assert.equal(hit(s, [75, 1, 1]).effect, 'hull');
+  const h = ship('h', 'heavyCruiser');
+  assert.deepEqual([hit(h, [69]).system, hit(h, [69]).system, hit(h, [69, 1, 1]).effect], ['LB1', 'LB2', 'hull']);
 });
 
 test('power short circuit: no ICMs or screens, but a cloud already out stays', () => {
@@ -107,7 +116,7 @@ test('defense hits take the first listed system the ship has', () => {
   assert.equal(hit(s, [75]).system, 'protonScreen');
   assert.equal(s.screen, null);
   assert.equal(hit(s, [78]).system, 'icm');
-  assert.equal(hit(s, [81]).system, 'stasisScreen');
+  assert.equal(hit(s, [81, 1, 1]).effect, 'hull'); // interceptors are listed first and already wrecked
 });
 
 test('combat control, navigation and damage control hits count once, then hull', () => {

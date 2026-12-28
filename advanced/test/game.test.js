@@ -44,6 +44,21 @@ test('a hit goes through the damage table', () => {
   assert.equal(g.state.ships.b.hull, 50);
 });
 
+test('p. 13: a ship with no MR cannot change its facing, stopped, in orbit or docked', () => {
+  const planets = [{ id: 'p', name: 'p', hex: '2010' }];
+  const base = spec('base', 'spaceStation', 'A', '1910', 0, 0, { hull: 100, weapons: { laserBattery: 1 }, defenses: { reflectiveHull: true }, orbit: { planet: 'p', dir: 'cw' } });
+  for (const over of [{}, { hex: '2110', orbit: { planet: 'p', dir: 'cw' } }, { docked: 'base' }]) {
+    const at = (mr) => game([base, spec('a', 'frigate', 'A', '1010', 0, 0, { mr, ...over }), far], { planets }).until('movement', 'A').state;
+    const facings = (s) => new Set(legalMoves(s, 'a').filter((m) => m.speed === 0).map((m) => m.facing)).size;
+    const turn = { type: over.orbit ? 'orbit' : 'move', ship: 'a', facing: 3 };
+    assert.equal(checkAction(at(1), turn), null);
+    assert.equal(facings(at(1)), 6);
+    assert.match(checkAction(at(0), turn), /no MR left/);
+    assert.equal(facings(at(0)), 1);
+    assert.equal(checkAction(at(0), { ...turn, facing: 0 }), null);
+  }
+});
+
 test('proton beam: 60% less range, plus 10 on the table, attracted by an electron screen', () => {
   const g = game([spec('a', 'heavyCruiser', 'A', '1010', 0, 0), spec('b', 'heavyCruiser', 'B', '1610', 3, 0)]);
   const chance = () => shotOptions(g.state, 'a', 'PB1', 'b')[0].chance;

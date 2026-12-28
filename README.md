@@ -102,7 +102,7 @@ Map and gravity:
 
 Damage and repair:
 
-- A hit on a weapon or defense that is already wrecked moves on to the next one listed, and becomes a hull hit only if none is left. Page 14 can be read more strictly, as a hull hit straight away.
+- **Ruled.** A hit on a weapon or defense that is already wrecked is a hull hit (page 14), not a hit on the next one listed. A ship with several of the same weapon loses them one at a time first.
 - A second navigation hit, or a disastrous fire on a ship already burning, is a hull hit.
 - Navigation damage is rolled again each turn. The ship still chooses its speed, and it no longer owes an evasive move.
 - Going into orbit counts as using ADF when a badly damaged ship might break apart. A turn caused by gravity does not count.
@@ -154,7 +154,3 @@ The book invites players to invent battles but gives no rules for it, so these l
 - A ship that must be destroyed also counts as beaten if it leaves the map.
 - When a turn limit runs out, last fleet standing is a draw. Otherwise the side that had to act loses.
 - Random battles match the fleets by strengths measured in computer against computer games, not by anything in the book. See [`game/README.md`](game/README.md).
-
-### Known difference from the book
-
-- In the Advanced game, page 13 says a ship with an MR of 0 cannot change its facing even when stopped. The game still lets a stopped or orbiting ship turn on the spot.
